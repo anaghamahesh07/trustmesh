@@ -38,18 +38,18 @@ for /f "tokens=5" %%a in ('netstat -aon ^| findstr ":5173" ^| findstr "LISTENING
 
 :: 5. Launch FastAPI Backend Server
 echo [1/4] Starting FastAPI Core Engine (Port 8000)...
-start "TRUSTMESH [1/4] - Backend Engine" cmd /k "cd backend && .\venv\Scripts\activate && uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+start "TRUSTMESH [1/4] - Backend Engine" cmd /k "cd backend && .\venv\Scripts\uvicorn.exe main:app --host 0.0.0.0 --port 8000 --reload"
 
 :: Wait 2 seconds for backend to initialize
 timeout /t 2 /nobreak >nul
 
 :: 6. Launch MQTT LAN Bridge
 echo [2/4] Starting MQTT LAN Bridge (Port 1883)...
-start "TRUSTMESH [2/4] - MQTT LAN Bridge" cmd /k "cd backend && .\venv\Scripts\activate && python mqtt_bridge.py"
+start "TRUSTMESH [2/4] - MQTT LAN Bridge" cmd /k "cd backend && .\venv\Scripts\python.exe mqtt_bridge.py"
 
 :: 7. Launch Simulated IoT Node
 echo [3/4] Starting ESP32 Device Simulator...
-start "TRUSTMESH [3/4] - ESP32 Node Simulator" cmd /k "cd backend && .\venv\Scripts\activate && python simulate_device.py"
+start "TRUSTMESH [3/4] - ESP32 Node Simulator" cmd /k "cd backend && .\venv\Scripts\python.exe simulate_device.py"
 
 :: 8. Launch Vite Frontend Dashboard
 echo [4/4] Starting Vite Operations Dashboard (Port 5173)...
